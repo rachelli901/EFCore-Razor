@@ -1,0 +1,198 @@
+# Contoso University 
+
+------
+
+# 一、项目基本信息
+
+- **项目名称**：Contoso University
+- **官方来源**：**微软官方 [ASP.NET](https://ASP.NET) Core EF Core 教程项目**
+- **项目类型**：Razor Pages + EF Core
+- **用途**：**校园学籍 / 选课管理系统**
+- **功能**：学生管理、教师管理、课程管理、选课管理、成绩管理、分页、查询
+
+------
+
+# 二、项目用到的所有技术
+
+- [ASP.NET](https://ASP.NET) Core Razor Pages
+
+  页面模型，轻量级 MVC，适合快速开发
+
+- EF Core（微软官方 ORM）
+
+  数据访问、Code First、迁移、LINQ 查询
+
+- SQL Server
+
+  数据库
+
+- Code First 开发模式
+
+  实体类 → 生成数据库
+
+- 数据迁移 Migration
+
+  Add-Migration / Update-Database
+
+- LINQ & Lambda 表达式
+
+  查询数据
+
+- Async/Await 异步编程
+
+  异步查询数据库
+
+- 依赖注入 DI
+
+  注入 DbContext、服务
+
+- Include / ThenInclude 贪婪加载
+
+  多表联查
+
+- AsNoTracking 性能优化
+
+  只读查询优化
+
+- 分页查询
+
+  Skip / Take
+
+------
+
+# 三、数据库所有表结构 
+
+项目一共 **5 张核心表**，你必须背下来：
+
+------
+
+## 1. Student 表（学生表）
+
+**作用：存所有学生信息**
+
+| 字段           | 类型     | 含义            |
+| :------------- | :------- | :-------------- |
+| ID             | int      | 学生 ID（主键） |
+| LastName       | nvarchar | 姓              |
+| FirstName      | nvarchar | 名              |
+| EnrollmentDate | datetime | 入学日期        |
+
+------
+
+## 2. Course 表（课程表）
+
+**作用：存所有课程**
+
+| 字段     | 类型     | 含义            |
+| :------- | :------- | :-------------- |
+| CourseID | int      | 课程 ID（主键） |
+| Title    | nvarchar | 课程名称        |
+| Credits  | int      | 学分            |
+
+------
+
+## 3. Enrollment 表（选课 / 成绩表）
+
+**作用：学生选了什么课、考了多少分**
+
+**这是【学生 ↔ 课程】的中间关联表**
+
+| 字段      | 类型 | 含义            |
+| :-------- | :--- | :-------------- |
+| ID        | int  | 主键            |
+| CourseID  | int  | 课程 ID（外键） |
+| StudentID | int  | 学生 ID（外键） |
+| Grade     | int? | 成绩（可空）    |
+
+> Grade 成绩枚举：
+>
+> A、B、C、D、F（空代表没成绩）
+
+------
+
+## 4. Instructor 表（教师表）
+
+**作用：存储教师信息**
+
+| 字段      | 类型     | 含义     |
+| :-------- | :------- | :------- |
+| ID        | int      | 教师 ID  |
+| LastName  | nvarchar | 姓       |
+| FirstName | nvarchar | 名       |
+| HireDate  | datetime | 入职日期 |
+
+------
+
+## 5. Department 表（院系表）
+
+**作用：学院 / 部门**
+
+| 字段         | 类型     | 含义                |
+| :----------- | :------- | :------------------ |
+| DepartmentID | int      | 院系 ID             |
+| Name         | nvarchar | 院系名称            |
+| Budget       | decimal  | 预算                |
+| StartDate    | datetime | 成立日期            |
+| InstructorID | int      | 院系主任（教师 ID） |
+
+------
+
+# 四、表与表之间的关系
+
+我给你用最简单的话讲：
+
+## 1. Student 1 → * Enrollment
+
+一个学生 **可以选多个课**
+
+一对多
+
+## 2. Course 1 → * Enrollment
+
+一个课程 **可以被多个学生选**
+
+一对多
+
+## 3. Student ←→ Course 多对多
+
+通过 **Enrollment 表** 实现多对多
+
+## 4. Instructor 1 → * Course
+
+一个老师 **可以教多门课**
+
+## 5. Department 1 → * Course
+
+一个院系 **有很多课程**
+
+## 6. Instructor 1 → 1 Department
+
+一个老师 **可以是一个院系的主任**
+
+------
+
+# 五、项目核心功能清单
+
+- 学生列表、新增、修改、删除
+- 课程列表、新增、修改、删除
+- 教师列表、院系管理
+- **学生选课管理、成绩管理**
+- 多表关联查询（学生 → 选课 → 课程）
+- 分页查询
+- 异步加载数据
+- 按名称、日期筛选查询
+
+------
+
+# 六、项目里用到的 EF Core 核心知识点
+
+1. **DbContext**
+2. **DbSet<T>**
+3. **Code First**
+4. **Migration 迁移**
+5. **LINQ & Lambda**
+6. **Include / ThenInclude（Left Join）**
+7. **AsNoTracking**
+8. **异步查询 ToListAsync**
+9. **Select 投影**
+10. **分页 Skip / Take**
